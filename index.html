@@ -45,8 +45,12 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--blue);font-weight:600
 .grid{display:grid;grid-template-columns:96px repeat(7,minmax(54px,1fr));gap:4px;margin-top:14px;min-width:560px}.grid span{font-size:14px;color:var(--mute);align-self:center}.grid .c{border-radius:8px;min-height:46px;display:grid;place-items:center;font-size:15px;color:var(--ink)}.grid .pick{outline:4px solid var(--ink);outline-offset:-4px;font-weight:700}
 .shot{background:#181818;border-radius:12px;overflow-x:auto;margin-top:12px}.shot img{display:block;width:100%;min-width:760px}
 .plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:14px}.plan b{display:block;border-top:4px solid var(--blue);padding-top:10px}.plan p{margin:2px 0 0;color:var(--mute)}
-@media(max-width:1080px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.desk{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:820px){.side{position:static;width:auto;border-radius:0;padding:16px 14px}.brand{padding-bottom:10px}.side nav{flex-direction:row;overflow-x:auto;padding-bottom:6px}.side nav p{display:none}.side nav a{white-space:nowrap}.foot{padding-top:8px}.foot p{display:none}.foot button{margin:0}main{margin:0;padding:20px 16px 60px}.hero{padding:22px}.hero h1,h1{font-size:28px}.plan{grid-template-columns:1fr}.bars div{grid-template-columns:104px 1fr 52px}}
+.strip{background:var(--navy);color:#fff;border-radius:16px;padding:16px 22px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}.strip p{margin:0;font-size:18px}.strip p b{color:var(--sun)}.strip div{display:flex;gap:10px;align-items:center}.strip label{margin:0;white-space:nowrap}.strip select{color:var(--ink);width:auto}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}.col{background:#dfe8f2;border-radius:16px;padding:14px;min-height:260px;border:2px solid transparent}.col.over{border-color:var(--blue);background:#d2e2f3}.col h2{display:flex;justify-content:space-between;font-size:17px;margin:0 4px 10px}.col h2 span{color:var(--mute);font-weight:600}.col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.col>.note{margin:8px 4px}
+.task{background:#fff;border-radius:12px;padding:14px;cursor:grab}.task:active{cursor:grabbing}.task.lift{opacity:.45}.task.gap{box-shadow:0 -5px 0 var(--blue)}.task h3{font-size:16px;overflow-wrap:anywhere}.task .note{margin:4px 0 0}.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14px}.face{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}.task .box{padding:7px 12px;font-size:14px;margin-top:10px}.task select{margin-top:10px;padding:6px 10px;font-size:14px;min-height:38px}
+.inline{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:14px;align-items:end}
+@media(max-width:1080px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.desk{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.board,.inline{grid-template-columns:minmax(0,1fr)}.col{min-height:0}.side{position:static;width:auto;border-radius:0;padding:16px 14px}.brand{padding-bottom:10px}.side nav{flex-direction:row;overflow-x:auto;padding-bottom:6px}.side nav p{display:none}.side nav a{white-space:nowrap}.foot{padding-top:8px}.foot p{display:none}.foot button{margin:0}main{margin:0;padding:20px 16px 60px}.hero{padding:22px}.hero h1,h1{font-size:28px}.plan{grid-template-columns:1fr}.bars div{grid-template-columns:104px 1fr 52px}}
 @media(max-width:460px){.kpis a{padding:14px}.kpis b{font-size:36px}.top{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style></head><body>
@@ -94,6 +98,18 @@ const MEMBERS = [
   ['Joan Miller', 'Pickleball', 'Pickleball', 'Email', false, 4], ['Chloe Barnes', 'Junior Tennis', 'Tennis', 'Email', true, 12], ['Derek Stone', 'Fitness', 'Fitness', 'Text', false, 38],
   ['Grace Liu', 'Premier', 'Pickleball', 'Text', true, 55], ['Owen Clarke', 'Executive', 'Padel', 'Text', true, 8], ['Bea Romano', 'Family Premier', 'Pickleball', 'Email', true, 33],
 ].map(([name, plan, sport, via, deals, days]) => ({ name, plan, sport, via, deals, days }));
+const PEOPLE = { Maya: 'Events', 'Coach Sam': 'Coaching', Leo: 'Front Desk', Ana: 'Marketing', Jo: 'Finance', Pat: 'Management', Rhain: 'AI Operations' };
+const COLUMNS = { todo: 'To do', doing: 'Doing', stuck: 'Stuck', done: 'Done' };
+const DUE = ['Today', 'Tomorrow', 'This week'];
+const TASKS = [
+  { id: 't1', title: 'Call Tom Becker about the double charge', who: 'Pat', due: 'Today', col: 'todo', item: 'billing', note: 'From the Front Desk' },
+  { id: 't2', title: 'Write down party prices so the assistant can use them', who: 'Maya', due: 'This week', col: 'todo' },
+  { id: 't3', title: 'Record the holiday hours for the phone message', who: 'Leo', due: 'Today', col: 'doing' },
+  { id: 't4', title: 'Group Session 3 juniors by age', who: 'Coach Sam', due: 'Tomorrow', col: 'doing' },
+  { id: 't5', title: 'Time how long party requests take now', who: 'Rhain', due: 'This week', col: 'doing' },
+  { id: 't6', title: 'Get access to the QuickBooks report', who: 'Jo', due: 'Tomorrow', col: 'stuck', help: true, note: 'Waiting for a login' },
+  { id: 't7', title: "Check Monday's padel post", who: 'Ana', due: 'Today', col: 'done' },
+];
 const KINDS = { closing: 'Holiday or closing', deal: 'A deal they may like', miss: 'We miss you', ask: 'How are we doing?' };
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const TIMES = ['Morning', 'Afternoon', 'Evening'];
@@ -134,7 +150,7 @@ function process(mail, ai) {
 }
 const handle = (id) => { const m = MAIL.find((x) => x.id === id); return process(m, m.ai); };
 function reset() {
-  S = { queue: ['party', 'company', 'staff', 'trick'], items: [handle('junior'), handle('billing')], posts: [{ ...PLAN[1], status: 'review' }], requests: REQUESTS.map((r) => ({ ...r })), offer: null, msg: { kind: 'closing', reason: "New Year's Day", from: '2027-01-01', open: '2027-01-02', sport: 'Padel', deal: 'Match with the Pro: a 90-minute coached match for $36 per person' }, sent: [], gotDeal: [], sending: false, sport: 'Padel', tracked: 0, tracking: false, planned: false, busy: false };
+  S = { queue: ['party', 'company', 'staff', 'trick'], items: [handle('junior'), handle('billing')], posts: [{ ...PLAN[1], status: 'review' }], requests: REQUESTS.map((r) => ({ ...r })), offer: null, msg: { kind: 'closing', reason: "New Year's Day", from: '2027-01-01', open: '2027-01-02', sport: 'Padel', deal: 'Match with the Pro: a 90-minute coached match for $36 per person' }, sent: [], gotDeal: [], tasks: TASKS.map((t) => ({ ...t })), person: 'Everyone', sending: false, sport: 'Padel', tracked: 0, tracking: false, planned: false, busy: false };
 }
 reset();
 const weekly = (r) => (r.mins * r.per) / 60;
@@ -145,6 +161,20 @@ const stats = () => ({
   approvals: S.items.filter((i) => i.status === 'approve').length + S.posts.filter((p) => p.status === 'review').length + (S.offer?.status === 'review' ? 1 : 0),
   hours: S.requests.reduce((t, r) => t + weekly(r), 0),
 });
+
+/* ---------- Tasks ---------- */
+const OWNER = { Events: 'Maya', 'Junior Tennis': 'Coach Sam', Tennis: 'Coach Sam', Padel: 'Coach Sam', Pickleball: 'Coach Sam', Management: 'Pat', 'AI Operations': 'Rhain' };
+function taskFrom(i) {
+  S.tasks.unshift({ id: `task-${i.id}`, title: i.next.replace(/\.$/, ''), who: OWNER[i.team] ?? 'Leo', due: i.hours <= 4 ? 'Today' : 'Tomorrow', col: 'todo', item: i.id, note: `From the Front Desk: ${i.name}` });
+}
+function moveTask(id, col, before) {
+  const t = S.tasks.find((x) => x.id === id); if (!t || !COLUMNS[col] || before === id) return;
+  t.col = col; if (col === 'stuck' && t.who !== 'Rhain') t.help = true;
+  S.tasks = S.tasks.filter((x) => x !== t);
+  const at = before ? S.tasks.findIndex((x) => x.id === before) : -1;
+  if (at < 0) S.tasks.push(t); else S.tasks.splice(at, 0, t);
+  const i = col === 'done' && S.items.find((x) => x.id === t.item); if (i && i.status === 'person') i.status = 'done';
+}
 
 /* ---------- Member messages ---------- */
 const longDate = (v) => (v ? new Date(`${v}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }) : '(choose a date)');
@@ -202,7 +232,7 @@ const PAGES = {
 ${i.reasons.length ? `<div class="box red"><b>The AI did not reply. A person will.</b><ul>${i.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
 ${i.missing?.length ? `<div class="box sun"><b>The AI did not guess. Please confirm:</b><ul>${i.missing.map((m) => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
 ${i.draft ? `<div class="box draft"><b>${i.status === 'approve' ? 'Draft reply' : 'Approved reply'}</b>\n${esc(i.draft)}</div>` : ''}
-<p><b>Next step:</b> ${esc(i.next)}</p><div class="row">${i.status === 'approve' ? btn('approve', 'Approve reply', `data-id="${i.id}"`, 'go') + btn('takeover', 'I will handle it', `data-id="${i.id}"`) : i.status === 'request' ? '<a href="#requests">See it in Team Requests</a>' : i.status !== 'done' ? btn('done', 'Mark as done', `data-id="${i.id}"`) : ''}</div>
+<p><b>Next step:</b> ${esc(i.next)}</p><div class="row">${i.status === 'approve' ? btn('approve', 'Approve reply', `data-id="${i.id}"`, 'go') + btn('takeover', 'I will handle it', `data-id="${i.id}"`) : i.status === 'request' ? '<a href="#requests">See it in Team Requests</a><a href="#tasks">See the task</a>' : i.status !== 'done' ? btn('done', 'Mark as done', `data-id="${i.id}"`) : ''}</div>
 <details><summary>Original message</summary><p>${esc(i.text)}</p></details></article>`;
     return `<h1>Front Desk Assistant</h1><p class="intro">It reads each message, drafts a reply and sends it to the right team. Nothing goes to a customer until a person approves it.</p>
 <div class="desk"><div><section class="card"><h2>Inbox</h2>${S.queue.length ? `<p class="note">Click a message to see it handled.</p>${S.queue.map((id) => { const m = MAIL.find((x) => x.id === id); return `<button type="button" class="mail" data-act="read" data-id="${id}" ${S.busy ? 'disabled' : ''}><b>${esc(m.subject)}</b><span>${esc(m.name)}</span></button>`; }).join('')}` : '<p class="note">The inbox is empty. Every message has an owner.</p>'}</section>
@@ -222,6 +252,17 @@ ${i.draft ? `<div class="box draft"><b>${i.status === 'approve' ? 'Draft reply' 
 <section class="card"><h2>Goes to ${go.length} of ${MEMBERS.length} members</h2><p class="note">${who}</p><ul class="list">${go.map((x) => `<li><b>${esc(x.name)}</b><p>${x.plan}, by ${x.via.toLowerCase()}${m.kind === 'miss' ? `. Last visit ${x.days} days ago` : ''}</p></li>`).join('')}</ul>${skipped.length ? `<div class="box sun"><b>Left out on purpose</b><ul>${skipped.map((x) => `<li>${esc(x.name)}: ${x.skip}</li>`).join('')}</ul></div>` : ''}</section></div>
 <section class="card" style="margin-top:18px" aria-live="polite"><h2>Approved messages</h2>${S.sent.length ? `<ul class="list">${S.sent.map((x) => `<li><b>${x.title}</b><p>For ${plural(x.count, 'member')}: ${x.email} by email, ${x.text} by text.${x.note ? ` ${x.note}` : ''}</p>${x.replies.map((y) => `<div class="box ${y.bad ? 'red' : 'ok'}"><b>${y.name} replied:</b> ${y.text}${y.bad ? '<br><a href="#desk">Sent to a person at the Front Desk</a>' : ''}</div>`).join('')}</li>`).join('')}</ul>` : '<p class="note">Nothing yet.</p>'}<p class="note">These members are made up, and this demo does not send anything.</p></section>
 <section class="card"><h2>All members</h2><div class="scroll"><table><thead><tr><th>Member</th><th>Plan</th><th>Plays</th><th>Prefers</th><th>Offers</th><th>Last visit</th></tr></thead><tbody>${MEMBERS.map((x) => `<tr><td><b>${esc(x.name)}</b>${unhappy(x.name) ? ' <span class="pill red">Open complaint</span>' : ''}</td><td>${x.plan}</td><td>${x.sport}</td><td>${x.via}</td><td>${x.deals ? 'Yes' : 'Updates only'}</td><td>${plural(x.days, 'day')} ago</td></tr>`).join('')}</tbody></table></div></section>`;
+  } },
+  tasks: { nav: 'Team Tasks', count: () => S.tasks.filter((t) => t.col !== 'done' && t.due === 'Today').length, view() {
+    const open = S.tasks.filter((t) => t.col !== 'done'); const today = open.filter((t) => t.due === 'Today').length; const stuck = open.filter((t) => t.col === 'stuck').length;
+    const show = S.tasks.filter((t) => S.person === 'Everyone' || t.who === S.person || (S.person === 'Rhain' && t.help && t.col !== 'done'));
+    const initials = (n) => n.split(' ').map((w) => w[0]).join('');
+    const card = (t) => `<li class="task" draggable="true" data-task="${esc(t.id)}"><h3>${esc(t.title)}</h3>${t.note ? `<p class="note">${esc(t.note)}</p>` : ''}<div class="who"><span class="face">${initials(t.who)}</span><span>${t.who}, ${PEOPLE[t.who]}</span>${t.col !== 'done' ? `<span class="pill ${t.due === 'Today' ? 'sun' : ''}">${t.due}</span>` : ''}</div>${t.help && t.col !== 'done' ? '<div class="box ok">Rhain is helping with this</div>' : ''}<select data-move="${esc(t.id)}" aria-label="Move: ${esc(t.title)}">${Object.entries(COLUMNS).map(([k, n]) => `<option value="${k}" ${k === t.col ? 'selected' : ''}>${k === t.col ? n : `Move to ${n}`}</option>`).join('')}</select></li>`;
+    return `<h1>Team Tasks</h1><p class="intro">Everyone can see who is doing what. Drag a card to move it. If someone is stuck, Rhain joins to help.</p>
+<section class="strip"><p><b>${today}</b> due today, <b>${stuck}</b> stuck, <b>${S.tasks.length - open.length}</b> done</p><div><label for="person">Show tasks for</label><select id="person">${['Everyone', ...Object.keys(PEOPLE)].map((p) => `<option ${p === S.person ? 'selected' : ''}>${p}</option>`).join('')}</select></div></section>
+<div class="board">${Object.entries(COLUMNS).map(([k, n]) => { const list = show.filter((t) => t.col === k); return `<section class="col" data-col="${k}" aria-label="${n}"><h2>${n} <span>${list.length}</span></h2><ul>${list.map(card).join('')}</ul>${list.length ? '' : `<p class="note">${k === 'stuck' ? 'Nobody is stuck.' : 'Drop a card here.'}</p>`}</section>`; }).join('')}</div>
+<section class="card" style="margin-top:18px"><h2>Add a task</h2><form data-form="task" class="inline"><div><label for="t-title">What needs to be done?</label><input id="t-title" name="title" required maxlength="120"></div><div><label for="t-who">Who will do it?</label><select id="t-who" name="who">${Object.keys(PEOPLE).map((p) => `<option>${p}</option>`).join('')}</select></div><div><label for="t-due">When?</label><select id="t-due" name="due">${DUE.map((d) => `<option>${d}</option>`).join('')}</select></div><button class="go">Add task</button></form></section>
+<p class="note">The team members and tasks are made up. With real accounts, this board could stay in sync with Asana.</p>`;
   } },
   campaigns: { group: 'Marketing', nav: 'Campaign results', view() {
     const done = S.tracked >= CONTACTS.length;
@@ -269,6 +310,7 @@ ${o ? `<section class="card"><div class="top"><h2>${esc(o.title)}</h2><span clas
 <tr><td><b>AI replies</b></td><td>Written in advance, to show the flow</td><td>Claude writes them from your club's facts</td></tr>
 <tr><td><b>Safety rules</b></td><td>Working now. They block unknown prices, promises and complaints</td><td>The same rules, adjusted with your team</td></tr>
 <tr><td><b>Approvals</b></td><td>Working now, but nothing is sent</td><td>An approved reply goes out through Gmail</td></tr>
+<tr><td><b>Team tasks</b></td><td>Working now. Front desk messages become tasks</td><td>Kept in sync with Asana</td></tr>
 <tr><td><b>Member messages</b></td><td>Working now with made-up members. Nothing is sent</td><td>Sent only to people who agreed, with an easy way to stop</td></tr>
 <tr><td><b>Slack, Asana, QuickBooks, Google</b></td><td>Not connected</td><td>Connected one at a time, after testing</td></tr>
 <tr><td><b>CourtReserve</b></td><td>Not connected</td><td>Depends on the API access in your plan</td></tr></tbody></table></div></section>
@@ -301,7 +343,7 @@ const ACTIONS = {
   async read({ id }) {
     if (S.busy || !S.queue.includes(id)) return; const me = run;
     await steps(['Reading the message', 'Checking the club facts', 'Applying the safety rules', 'Choosing the right team']); if (me !== run) return;
-    S.queue = S.queue.filter((x) => x !== id); const item = handle(id); S.items.unshift(item);
+    S.queue = S.queue.filter((x) => x !== id); const item = handle(id); S.items.unshift(item); taskFrom(item);
     if (item.request && item.status === 'request') S.requests.push({ ...item.request });
   },
   kind({ to }) { S.msg.kind = to; },
@@ -315,12 +357,12 @@ const ACTIONS = {
     entry.replies.push({ name: 'Hannah Price', text: 'Love the Thursday matches. See you next week!' }); draw(); await wait(1400); if (me !== run) return;
     const text = 'Honestly, I am upset. My lesson was moved twice and nobody told me until I arrived.';
     entry.replies.push({ name: 'Nora Whitfield', text, bad: true }); entry.note = '';
-    S.items.unshift(process({ id: 'nora', name: 'Nora Whitfield', subject: 'Reply to: How are we doing?', text }, { type: 'Member feedback', team: 'Front Desk', hours: 24, summary: 'Nora says her lesson was moved twice and nobody told her.', next: 'Call Nora, apologize and check how lesson changes are shared.', missing: [], draft: '' }));
+    S.items.unshift(process({ id: 'nora', name: 'Nora Whitfield', subject: 'Reply to: How are we doing?', text }, { type: 'Member feedback', team: 'Front Desk', hours: 24, summary: 'Nora says her lesson was moved twice and nobody told her.', next: 'Call Nora, apologize and check how lesson changes are shared.', missing: [], draft: '' })); taskFrom(S.items[0]);
     S.sending = false;
   },
   approve({ id }) { const i = S.items.find((x) => x.id === id); if (i?.status === 'approve') i.status = 'sent'; },
   takeover({ id }) { const i = S.items.find((x) => x.id === id); if (i) { i.status = 'person'; i.draft = ''; i.reasons = ['A team member chose to handle this personally.']; } },
-  done({ id }) { const i = S.items.find((x) => x.id === id); if (i) i.status = 'done'; },
+  done({ id }) { const i = S.items.find((x) => x.id === id); if (i) i.status = 'done'; const t = S.tasks.find((x) => x.item === id); if (t) t.col = 'done'; },
   async track() { if (S.tracking) return; const me = run; S.tracking = true; S.tracked = 0; draw(); while (S.tracked < CONTACTS.length) { await wait(420); if (me !== run) return; S.tracked++; if (current() === 'campaigns') draw(); } S.tracking = false; },
   plan() { S.planned = true; for (const p of PLAN) if (!S.posts.some((x) => x.id === p.id)) S.posts.push({ ...p, status: 'review' }); location.hash = 'content'; },
   post({ id, to }) { const p = S.posts.find((x) => x.id === id); if (p) p.status = to; },
@@ -344,15 +386,25 @@ document.addEventListener('input', (e) => {
   S.msg[key] = e.target.value; if (key === 'sport') { draw(); $('#m-sport').focus(); return; }
   $('#preview').textContent = letter(audience().find((x) => !x.skip)?.name ?? 'Member');
 });
-document.addEventListener('change', (e) => { if (e.target.id === 'sport') { S.sport = e.target.value; draw(); $('#sport')?.focus(); } });
+let dragged = null;
+const dropSpot = (col, y) => [...col.querySelectorAll('.task')].find((c) => c.dataset.task !== dragged && y < c.getBoundingClientRect().top + c.offsetHeight / 2)?.dataset.task;
+const clearDrop = () => document.querySelectorAll('.over,.gap').forEach((x) => x.classList.remove('over', 'gap'));
+document.addEventListener('dragstart', (e) => { const c = e.target.closest?.('.task'); if (!c) return; dragged = c.dataset.task; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragged); setTimeout(() => c.classList.add('lift')); });
+document.addEventListener('dragover', (e) => { const col = dragged && e.target.closest?.('.col'); if (!col) return; e.preventDefault(); clearDrop(); col.classList.add('over'); const id = dropSpot(col, e.clientY); if (id) col.querySelector(`[data-task="${CSS.escape(id)}"]`).classList.add('gap'); });
+document.addEventListener('drop', (e) => { const col = dragged && e.target.closest?.('.col'); if (!col) return; e.preventDefault(); moveTask(dragged, col.dataset.col, dropSpot(col, e.clientY)); dragged = null; draw(); });
+document.addEventListener('dragend', () => { dragged = null; clearDrop(); document.querySelectorAll('.lift').forEach((x) => x.classList.remove('lift')); });
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'person') { S.person = e.target.value; draw(); $('#person').focus(); return; }
+  if (e.target.dataset.move) { const id = e.target.dataset.move; moveTask(id, e.target.value); draw(); $(`[data-move="${CSS.escape(id)}"]`)?.focus(); return; } if (e.target.id === 'sport') { S.sport = e.target.value; draw(); $('#sport')?.focus(); } });
 document.addEventListener('submit', async (e) => {
   e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); const me = run;
   if (e.target.dataset.form === 'req') S.requests.push({ who: f.who, team: f.team, task: f.task, mins: Number(f.mins), per: Number(f.per) });
+  else if (e.target.dataset.form === 'task') S.tasks.unshift({ id: `new${Date.now()}`, title: f.title, who: f.who, due: f.due, col: 'todo' });
   else {
     if (S.busy) return;
     const text = `${f.subject} ${f.text}`; const [type, team, hours] = SORT.find((s) => s[3].test(text)) ?? ['General', 'Front Desk', 24];
     await steps(['Reading the message', 'Applying the safety rules', 'Choosing the right team']); if (me !== run) return;
-    S.items.unshift(process({ id: `own${Date.now()}`, name: 'You', subject: f.subject, text: f.text }, { type, team, hours, lead: type !== 'General' && !SENSITIVE.test(text), summary: `A new message about: ${type.toLowerCase()}.`, next: 'Read the message and reply.', missing: [], draft: '' }));
+    S.items.unshift(process({ id: `own${Date.now()}`, name: 'You', subject: f.subject, text: f.text }, { type, team, hours, lead: type !== 'General' && !SENSITIVE.test(text), summary: `A new message about: ${type.toLowerCase()}.`, next: 'Read the message and reply.', missing: [], draft: '' })); taskFrom(S.items[0]);
   }
   draw();
 });
